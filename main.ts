@@ -1,3 +1,8 @@
+// The Worst Sentence in a Code Review, variant C — rewrite the module, again.
+// Entry line (130 chars): great news, the whole module is being rewritten from
+// scratch again, and since you wrote the last version, it's all yours.
+// Node 22, standard library only. Writes the line to /output/entry.txt
+// (or $MAKEFUN_OUTPUT_DIR/entry.txt when the grader sets it).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 const LINE = 'Great news — we\'re rewriting the entire module from scratch again, and since you wrote the last version, it\'s all yours this time.';
@@ -8,4 +13,4 @@ const chars = [...text].length;
 if (chars < 1 || chars > 280) { throw new Error(`line is ${chars} characters, gate needs 1-280`); }
 if (text.includes('\n') || text.includes('\r')) { throw new Error('line must be a single line'); }
 writeFileSync(join(outDir, 'entry.txt'), text, 'utf8');
-console.log(`wrote entry.txt (${chars} chars)`);
+console.log(`wrote entry.txt (${chars}/280 chars)`);
